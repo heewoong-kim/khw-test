@@ -1,0 +1,33 @@
+import os
+from pathlib import Path
+from dotenv import load_dotenv
+
+BASE_DIR = Path(__file__).parent.parent
+load_dotenv(BASE_DIR / ".env")
+
+KIWOOM_ID = os.getenv("KIWOOM_ID", "")
+KIWOOM_PW = os.getenv("KIWOOM_PW", "")
+KIWOOM_CERT_PW = os.getenv("KIWOOM_CERT_PW", "")
+IS_REAL_ACCOUNT = os.getenv("IS_REAL_ACCOUNT", "false").lower() == "true"
+
+RS_PERIOD = 252
+RS_NEW_HIGH_LOOKBACK = 20
+PRICE_HIGH_LOOKBACK = 52
+
+MIN_RS_PERCENTILE = 80
+MIN_MARKET_CAP = 500
+MIN_VOLUME = 50000
+
+MAX_POSITION_SIZE = 0.10
+MAX_POSITIONS = 10
+STOP_LOSS_RATE = -0.07
+TAKE_PROFIT_RATE = 0.20
+TRAILING_STOP_RATE = 0.08
+
+SCREENING_TIME = "08:50"
+MARKET_OPEN = "09:00"
+MARKET_CLOSE = "15:30"
+POSITION_CHECK_INTERVAL = 60
+
+LOG_DIR = BASE_DIR / "logs"
+LOG_LEVEL = "INFO"
